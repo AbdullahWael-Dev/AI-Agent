@@ -1,61 +1,129 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# AI Agent Backend with Laravel
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+A Laravel-based AI Agent backend built to explore how LLMs interact with backend systems through tool calling, agent loops, skills, and conversation memory.
 
-## About Laravel
+The project focuses on understanding the backend architecture behind AI agents and how to build a structured workflow around an LLM.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Overview
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+The agent can understand user requests, select appropriate tools, execute them through the backend, and use the returned results to generate responses.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+Instead of handling everything in a single request, the agent follows a loop that allows it to perform multiple tool calls when needed.
 
-## Learning Laravel
+## Features
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+- **Function Calling:** Allows the LLM to select the appropriate tool based on the user's request.
+- **Agent Loop:** Processes tool calls, executes them, returns results to the LLM, and continues until a final response is generated.
+- **Iteration Limit:** Prevents the agent from running indefinitely.
+- **Tool Registry:** A centralized system for registering and executing available tools.
+- **Skills Registry:** Organizes task-specific instructions and capabilities.
+- **Markdown Instructions:** Separates the agent's core instructions from application logic.
+- **Conversation Memory:** Stores recent conversation history using Laravel Cache.
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+## Architecture
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+The agent follows a simple workflow:
 
-## Laravel Sponsors
+1. Receive a user message.
+2. Send the message and available tools to the LLM.
+3. Check whether the LLM requests a tool.
+4. Execute the selected tool through the Tool Registry.
+5. Send the tool result back to the LLM.
+6. Repeat the process if another tool call is needed.
+7. Return the final response to the user.
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+## Example Use Case
 
-### Premium Partners
+The project includes a custom ticket-related tool that retrieves ticket information.
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+The agent can retrieve details such as:
 
-## Contributing
+- Ticket status
+- Ticket priority
+- Assigned employee information
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+This demonstrates how an LLM can interact with application functionality instead of relying only on its own generated responses.
 
-## Code of Conduct
+## Tech Stack
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+- PHP
+- Laravel
+- Large Language Models (LLM)
+- Function Calling
+- Laravel Cache
+- Markdown Instructions
 
-## Security Vulnerabilities
+## Getting Started
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+### Requirements
+
+- PHP
+- Composer
+- Laravel-compatible environment
+
+### Installation
+
+1. Clone the repository:
+
+```bash
+git clone <repository-url>
+```
+
+2. Navigate to the project directory:
+
+```bash
+cd <project-folder>
+```
+
+3. Install dependencies:
+
+```bash
+composer install
+```
+
+4. Create your environment file:
+
+```bash
+cp .env.example .env
+```
+
+5. Generate the application key:
+
+```bash
+php artisan key:generate
+```
+
+6. Configure the required LLM credentials and application settings in your environment file.
+
+7. Start the development server:
+
+```bash
+php artisan serve
+```
+
+## Current Limitations
+
+This is an educational project focused on understanding AI Agent architecture.
+
+- Uses static sample data.
+- No real database integration yet.
+- Authorization is not implemented yet.
+- Automated tests are still planned.
+
+## Future Improvements
+
+- Integrate a real database.
+- Implement proper authentication and authorization.
+- Add automated tests.
+- Expand the available tools and skills.
+- Improve error handling and agent execution.
+
+## Learning Takeaway
+
+Building an AI Agent is not just about sending prompts to an LLM. It is about designing a structured backend workflow that allows the model to interact with tools, process results, and handle multi-step tasks.
+
+This project is a starting point for exploring the intersection of backend development and AI-powered systems.
 
 ## License
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+This project is open-sourced under the MIT License.
